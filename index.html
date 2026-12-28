@@ -114,6 +114,12 @@ html,body{background:#030b18;color:#dff4ff}
 #holo{-webkit-box-reflect:below -14px linear-gradient(#0000 88%,#0006)}
 header{top:calc(env(safe-area-inset-top) + 58px)}#bor{text-wrap:balance;line-height:1.3}#ini span{padding:0 20px;text-wrap:balance}#ini i{background:#0a2f55}
 #nota{text-align:center;font-size:calc(13px/var(--z));color:#b9dcf0}
+/* En la oficina: la cámara de fondo y los temas a la mano */
+#ar{min-height:52px;border:0;border-radius:26px;background:#fff;color:#04203a;font-weight:700;box-shadow:0 0 24px -6px #5fd0ff}
+#app.ar::before,.ar #nota{display:none}.ar #preg{display:flex}.ar #cam{filter:brightness(.72) saturate(.85)}.ar .beam{opacity:.55}
+.ar footer{gap:10px;padding-top:40px;background:linear-gradient(#030b1800,#030b18d9 45%)}.ar #txt{min-height:2.8em}.ar #ar{min-height:44px;background:#0a2f55e6;color:#fff;border:1px solid #5fd0ff99}
+.ar header,.ar #txt{display:none}.ar .beam{width:min(60%,250px)}.ar .base{box-shadow:0 0 12px 2px #dff6ff,0 0 40px 8px #2aa9ea99}.ar #preg{gap:6px}.ar #preg button{padding:0 11px;font-size:calc(14px/var(--z))}
+.ar .sec{background:#0a2f55e6;color:#fff;border-color:#5fd0ff99}#arc label{color:#fff;font-weight:700}#arc input{accent-color:#5fd0ff}
 /* Pantalla vertical grande (tótem o televisor girado): todo crece para verse casi de tamaño real */
 @media(min-width:600px) and (orientation:portrait){#app{max-width:none;zoom:calc(100vw/430px)}}
 </style></head><body>
@@ -127,7 +133,7 @@ header{top:calc(env(safe-area-inset-top) + 58px)}#bor{text-wrap:balance;line-hei
  <footer>
   <p id="txt" aria-live="polite"></p><div id="ver"></div><div id="preg"></div>
   <div id="arc"><label for="tam">Tamaño</label><input id="tam" type="range" min=".4" max="1.8" step=".01" value="1"><button class="sec" id="fijar" aria-pressed="false">Fijar aquí</button></div>
-  <p id="nota">Con videos públicos de su canal de YouTube, 2026. Acabado de holograma agregado por Corella Media.</p><button id="guardar" hidden></button><button id="ar" hidden></button>
+  <p id="nota">Con videos públicos de su canal de YouTube, 2026. Acabado de holograma agregado por Corella Media.</p><button id="guardar" hidden></button><button id="ar">Verlo aquí, en la oficina</button>
  </footer>
  <button id="ini"><i><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></i><b>Toca para encender</b><span>Demostración de Corella Media. Sube el volumen.</span></button>
  <div id="aviso" role="status" hidden></div>
@@ -261,11 +267,11 @@ let st=null,x=0,y=0,z=1,ox=0,oy=0,fijo=null,ult=null;const S=$('stage');
 const pinta=()=>S.style.transform=`translate(${x+ox}px,${y+oy}px) scale(${z})`;
 const giro=e=>{if(e.alpha===null)return;ult=e;if(!fijo)return;let d=((e.alpha-fijo.a+540)%360)-180;const k=app.clientWidth/50;ox=d*k;oy=(e.beta-fijo.b)*k;pinta()};
 function soltar(){fijo=null;x+=ox;y+=oy;ox=oy=0;$('fijar').textContent='Fijar aquí';$('fijar').setAttribute('aria-pressed','false')}
-function salir(){st&&st.getTracks().forEach(t=>t.stop());st=null;$('cam').srcObject=null;app.classList.remove('ar');$('ar').textContent='Ver en mi espacio';removeEventListener('deviceorientation',giro);soltar();x=y=0;z=1;$('tam').value=1;pinta()}
+function salir(){st&&st.getTracks().forEach(t=>t.stop());st=null;$('cam').srcObject=null;app.classList.remove('ar');$('ar').textContent='Verlo aquí, en la oficina';ajustar();removeEventListener('deviceorientation',giro);soltar();x=y=0;z=1;$('tam').value=1;pinta()}
 $('ar').onclick=async()=>{if(st)return salir();
  const D=window.DeviceOrientationEvent;let per=D&&D.requestPermission?D.requestPermission().catch(()=>0):0;
  try{if(!navigator.mediaDevices)throw{name:'https'};st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});$('cam').srcObject=st;await $('cam').play();await per;
- app.classList.add('ar');$('ar').textContent='Salir';addEventListener('deviceorientation',giro);aviso('Arrástralo hasta una mesa o el piso')}
+ app.classList.add('ar');$('ar').textContent='Quitar la cámara';addEventListener('deviceorientation',giro);[...$('preg').children].forEach(b=>b.setAttribute('aria-pressed','false'));decir(C.saludo);tR=performance.now();aviso('Arrástralo hasta el piso y toca «Fijar aquí»')}
  catch(e){st&&salir();aviso(e.name==='https'?'La cámara necesita un enlace https':e.name==='NotAllowedError'?'Permite la cámara para verlo en tu espacio':'No encontré una cámara disponible')}};
 // Con blog en config.js, el botón abre el blog en vez de la cámara
 if(window.TARJETA.blog){$('ar').textContent='Leer mi blog';$('ar').onclick=()=>{if(top!==self){try{top.location.hash='blog';return}catch(e){}}location.href=window.TARJETA.blog}}
