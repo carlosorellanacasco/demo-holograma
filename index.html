@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#dff1fb"><link rel="icon" href="data:,"><title>Demostración de holograma</title><meta name="claude:search" content="Demostración de Corella Media: tarjeta interactiva tipo holograma. Una figura de pie sobre una base de luz saluda y contesta al tocar cada tema. No es una página oficial de campaña."><meta name="robots" content="noindex">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,800&family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--z:1;--n:1;--h:#7fe9ff;--y:#f6c9a8}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#a3265c;color:#fdf4f7;font:500 calc(15px/var(--z))/1.4 Montserrat,system-ui,sans-serif;overflow:hidden}
+button,a{font:inherit;color:inherit;text-decoration:none;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+#app{position:fixed;inset:0;max-width:520px;margin:auto;overflow:hidden;background:radial-gradient(80% 48% at 50% 42%,#f79abd,#d14a82 62%,#a3265c)}
+#cam{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.ar #cam{display:block}
+header{position:absolute;z-index:3;top:calc(env(safe-area-inset-top) + 18px);left:20px;right:20px;text-align:center;pointer-events:none;text-shadow:0 2px 12px #6d1039}
+h1{font:italic 800 calc(clamp(34px,10.5vw,50px)*var(--n)/var(--z))/1.05 'Playfair Display',Georgia,serif}
+header p{margin-top:6px;font-size:calc(14px/var(--z));text-wrap:balance}
+#stage{position:absolute;left:0;right:0;top:12%;bottom:235px;touch-action:none;transform-origin:50% 100%}
+#holo{position:absolute;left:50%;bottom:26px;height:calc(100% - 26px);aspect-ratio:9/16;transform:translateX(-50%);z-index:2}
+.beam{position:absolute;left:50%;bottom:26px;width:min(78%,330px);height:82%;transform:translateX(-50%);background:linear-gradient(to top,var(--h),transparent 85%);opacity:.4;clip-path:polygon(0 0,100% 0,66% 100%,34% 100%)}
+.base{position:absolute;left:50%;bottom:0;width:min(62%,250px);height:54px;transform:translateX(-50%);border-radius:50%;border:2px solid var(--h);background:repeating-radial-gradient(ellipse at center,#fff0 0 9px,var(--h) 10px 11px),#7a1743;box-shadow:0 0 34px -4px var(--h)}
+#redes a{position:absolute;z-index:3;width:48px;height:48px;border-radius:14px;background:#fdf4f7;color:#2a0d18;display:grid;place-items:center;animation:f 5s ease-in-out infinite alternate}
+#redes a.off{opacity:.45}
+#redes svg{width:25px;height:25px}
+#redes a:nth-child(1){left:16px;top:27%}#redes a:nth-child(2){right:16px;top:24%;animation-delay:-2s}
+#redes a:nth-child(3){left:24px;top:43%;animation-delay:-3s}#redes a:nth-child(4){right:24px;top:41%;animation-delay:-1s}
+@keyframes f{to{transform:translateY(-12px)}}
+footer{position:absolute;z-index:4;left:0;right:0;bottom:0;padding:0 16px calc(env(safe-area-inset-bottom) + 18px);display:grid;gap:12px}
+#txt{min-height:63px;display:flex;align-items:end;justify-content:center;text-align:center;text-shadow:0 1px 8px #4a0c28,0 0 3px #4a0c28;font-weight:700}
+#preg{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+#preg button,.sec{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid #ffffff88;background:#7a1743e6}
+#preg button[aria-pressed=true]{border-color:#fff;background:#4a0c28}
+.fila{display:flex;gap:8px}.fila>*{flex:1}
+#guardar{min-height:52px;border:0;border-radius:26px;background:var(--y);color:#2a0d14;font-weight:700}
+.fila .sec{min-height:52px;border-radius:26px}
+#arc{display:none;align-items:center;gap:10px}.ar #arc{display:flex}.ar #redes,.ar #preg{display:none}
+#arc input{flex:1;accent-color:var(--y);height:44px;min-width:0}
+#ini{position:absolute;inset:0;z-index:9;border:0;background:#8a1a4ad9;display:grid;place-content:center;gap:14px;justify-items:center;width:100%}
+#ini i{width:86px;height:86px;border-radius:50%;border:2px solid var(--h);display:grid;place-items:center;box-shadow:0 0 40px -6px var(--h)}
+#ini b{font:italic 800 calc(28px/var(--z))/1.15 'Playfair Display',Georgia,serif}
+#aviso{position:absolute;z-index:10;left:20px;right:20px;top:calc(env(safe-area-inset-top) + 14px);padding:13px 16px;border-radius:14px;background:#fdf4f7;color:#2a0d18;text-align:center;font-weight:700}
+[hidden]{display:none!important}
+@media(max-height:640px){#stage{bottom:205px;top:15%}#txt{min-height:42px;font-size:calc(14px/var(--z))}h1{font-size:calc(34px*var(--n)/var(--z))}}
+@media(prefers-reduced-motion:reduce){#redes a{animation:none}}
+/* Estilo claro: rosado luminoso, curvas doradas y base de luz */
+html,body{background:#f7bcd2;color:#4b0a35}
+#app{background:radial-gradient(60% 22% at 58% 6%,#fff6f9,#fff0 100%),radial-gradient(70% 20% at 45% 80%,#ffeef3,#fff0 100%),radial-gradient(45% 30% at 0% 45%,#ee9bbb,#ee9bbb00 100%),radial-gradient(45% 32% at 100% 52%,#ea93b5,#ea93b500 100%),linear-gradient(#fbd3e0,#f9c0d5 45%,#fbd5e1 75%,#f3a9c4)}
+.oro{position:absolute;left:0;width:100%;pointer-events:none;overflow:visible}
+.oro path{fill:none;vector-effect:non-scaling-stroke}
+.ar .oro,.ar .chispa{display:none}
+header{text-shadow:0 0 14px #fff8}
+h1{color:#9d0040}header p{font-weight:700;color:#4b0a35}
+.beam{width:min(74%,300px);height:88%;opacity:1;clip-path:none;background:none}
+.beam svg{width:100%;height:100%;overflow:visible}
+.base{width:min(68%,290px);height:62px;border:2px solid #ffd9ec;background:radial-gradient(ellipse at center,#fff 0,#ff9fd0 9%,#ff9fd000 24%),repeating-radial-gradient(ellipse at center,#fff0 0 11px,#ffe3f1 12px 13.5px),radial-gradient(ellipse at center,#f56bb0,#d8407f 60%,#b92c69);background-size:100% 100%;box-shadow:0 0 10px 1px #fff,0 0 34px 6px #ff6fb5,0 14px 30px -8px #e0508f}
+.base::before,.base::after{content:"";position:absolute;width:74px;height:20px;border-radius:50%;background:radial-gradient(closest-side,#fff,#ffb9dc99 35%,#fff0)}
+.base::before{left:-26px;top:20px}.base::after{right:-26px;top:20px}
+.chispa{position:absolute;bottom:40px;border-radius:50%;background:#fff;box-shadow:0 0 6px 2px #ff8cc6;opacity:0;animation:ch 4s ease-out infinite}
+@keyframes ch{15%{opacity:.95}to{opacity:0;transform:translateY(-150px)}}
+#redes a{background:linear-gradient(#fff,#fff2f7);color:#b3004a;border-radius:16px;box-shadow:0 6px 16px -4px #d9558a88}
+#txt{min-height:4.2em;align-items:center;color:#4b0a35;text-shadow:0 0 8px #ffe6ef,0 0 3px #ffe6ef}
+#preg button,.sec{background:linear-gradient(#fff,#fff0f5);color:#ad0048;border:1.5px solid #b8104f;font-weight:700;box-shadow:0 5px 14px -6px #d9558a88}
+#preg button[aria-pressed=true],#guardar{background:linear-gradient(#d3125f,#b0004a);color:#fff;border:1.5px solid #ffe3ee;box-shadow:0 7px 16px -5px #c2185b99}
+#ini{background:#fde3ecd9;color:#9d0040}
+#ini i{border-color:#c2185b;color:#c2185b;background:#fffc;box-shadow:0 0 40px -4px #ff5fa8}
+#ini span{color:#4b0a35;font-weight:700}
+button:focus-visible,a:focus-visible,input:focus-visible{outline-color:#4b0a35}
+.ar h1,.ar header p,.ar #txt{color:#fff;text-shadow:0 2px 10px #000,0 0 3px #000}
+@media(min-height:740px){footer{padding-bottom:calc(env(safe-area-inset-bottom) + 46px)}}
+@media(prefers-reduced-motion:reduce){.chispa{animation:none;opacity:.8}}
+/* Pregunta libre con inteligencia artificial */
+footer{grid-template-columns:minmax(0,1fr)}#ask{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}#ask:not([hidden])~.fila{display:none}#ask .c{display:flex;gap:8px}#ask .c button{flex:none;height:50px;border-radius:25px}#volver{width:50px;padding:0}
+#q{flex:1;min-width:0;height:50px;padding:0 16px;border-radius:25px;border:1.5px solid #b8104f;background:#fff;color:#4b0a35;font:500 16px Montserrat,system-ui,sans-serif}#q::placeholder{color:#8a4a6c}
+#ask small{font-size:calc(13px/var(--z));text-align:center;font-weight:700;color:#4b0a35;text-shadow:0 0 6px #ffe6ef}
+#ask [type=submit]{background:linear-gradient(#d3125f,#b0004a);color:#fff}#ask button:disabled{opacity:.6}
+#txt.lar{display:block;max-height:23vh;overflow:auto;min-height:0;padding:12px 14px;border-radius:16px;background:#fff5f9e6;font-weight:500;text-align:left;text-shadow:none}
+#ver{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:center}#ver a{min-height:40px;display:flex;align-items:center;color:#9d0040;font-weight:700;text-decoration:underline;text-align:center;text-shadow:0 0 8px #ffe6ef}#ver:empty{display:none}
+#app:has(#txt.lar) #redes a:nth-child(n+3){visibility:hidden}
+.ar #ask,.ar #ver{display:none}
+
+/* Celeste y blanco, sin colores ni logo de partido */
+#app{background:radial-gradient(60% 22% at 58% 6%,#fff,#fff0 100%),radial-gradient(70% 20% at 45% 80%,#fff,#fff0 100%),radial-gradient(45% 30% at 0% 45%,#9fd3ee,#9fd3ee00 100%),radial-gradient(45% 32% at 100% 52%,#97cdea,#97cdea00 100%),linear-gradient(#e4f4fc,#cbe8f7 45%,#e6f5fc 75%,#aed9ef)}
+html,body{background:#cbe8f7;color:#0b2c47}h1{color:#0b4a7d;font-family:Montserrat,system-ui,sans-serif;font-style:normal;font-weight:800}header p,#txt,#ini span{color:#0b2c47}
+#ini b{font-family:Montserrat,system-ui,sans-serif;font-style:normal;font-weight:800}
+.base{border-color:#e2f5ff;background:radial-gradient(ellipse at center,#fff 0,#a5ddf8 9%,#a5ddf800 24%),repeating-radial-gradient(ellipse at center,#fff0 0 11px,#e3f5ff 12px 13.5px),radial-gradient(ellipse at center,#5bb8e8,#2389c4 60%,#125f92);background-size:100% 100%;box-shadow:0 0 10px 1px #fff,0 0 34px 6px #5fc0f0,0 14px 30px -8px #2a86b8}
+.base::before,.base::after{background:radial-gradient(closest-side,#fff,#b9e4f999 35%,#fff0)}.chispa{box-shadow:0 0 6px 2px #7accf5}
+#txt{text-shadow:0 0 8px #eaf7ff,0 0 3px #eaf7ff}#txt.lar{background:#ffffffed}
+#preg button{background:linear-gradient(#fff,#eef8fd);color:#0b4a7d;border-color:#1b6fa8;box-shadow:0 5px 14px -6px #2a86b888}
+#preg button[aria-pressed=true],#guardar{background:linear-gradient(#1b74b3,#0b4a7d);color:#fff;border-color:#e3f5ff;box-shadow:0 7px 16px -5px #0b4a7d99}
+#ini{background:#e4f4fce0;color:#0b4a7d}#ini i{border-color:#0b4a7d;color:#0b4a7d;box-shadow:0 0 40px -4px #5fc0f0}
+button:focus-visible{outline-color:#0b2c47}
+#bor{position:absolute;z-index:11;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top) + 6px) 8px 6px;background:#0b2c47;color:#fff;text-align:center;font-weight:700;font-size:calc(12px/var(--z))}
+header{top:calc(env(safe-area-inset-top) + 44px)}#aviso{top:calc(env(safe-area-inset-top) + 40px);background:#0b2c47;color:#fff}
+#holo,.beam{bottom:30px}
+#holo,.beam{bottom:22px}#stage{top:11%}
+/* Escenario oscuro: el holograma es la única fuente de luz */
+html,body{background:#030b18;color:#dff4ff}
+#app{background:radial-gradient(70% 34% at 50% 74%,#0f5c8f99,#0f5c8f00 100%),radial-gradient(90% 50% at 50% 38%,#0a2f55,#0a2f5500 100%),linear-gradient(#030b18,#051a33 55%,#030b18)}
+#app::before{content:"";position:absolute;left:-60%;right:-60%;bottom:0;height:46%;transform:perspective(420px) rotateX(64deg);transform-origin:50% 100%;background:linear-gradient(#5fd0ff2e 1px,#0000 1px) 0 0/100% 38px,linear-gradient(90deg,#5fd0ff2e 1px,#0000 1px) 50% 0/38px 100%;-webkit-mask:linear-gradient(#0000,#000 60%);mask:linear-gradient(#0000,#000 60%)}
+.oro{display:none}h1{color:#fff;text-shadow:0 0 22px #5fd0ffaa}header{text-shadow:none}header p,#txt{color:#dff4ff}header p{letter-spacing:.14em;text-transform:uppercase}
+#txt{text-shadow:0 1px 6px #030b18,0 0 3px #030b18}
+#preg button{background:#0a2f55e6;color:#e8f8ff;border-color:#5fd0ff99;box-shadow:0 0 14px -4px #5fd0ff88}
+#preg button[aria-pressed=true]{background:#5fd0ff;color:#04203a;border-color:#fff;box-shadow:0 0 22px -2px #5fd0ff}
+#guardar{background:#fff;color:#04203a;box-shadow:0 0 24px -8px #5fd0ff}
+#ini{background:#030b18d9;color:#fff}#ini span{color:#dff4ff}#ini i{border-color:#5fd0ff;color:#fff}
+#bor{background:#04203a;border-bottom:1px solid #5fd0ff55}button:focus-visible{outline-color:#fff}
+.base{border-color:#dff6ff;background:radial-gradient(ellipse at center,#fff 0,#8fe0ff 12%,#8fe0ff00 34%),repeating-radial-gradient(ellipse at center,#fff0 0 11px,#bdeeff 12px 13.5px),radial-gradient(ellipse at center,#1c86c4,#0a4a7d 60%,#052743);background-size:100% 100%;box-shadow:0 0 12px 2px #dff6ff,0 0 60px 14px #2aa9ea,0 0 130px 30px #0f6fae88}
+.beam{width:min(84%,340px);mix-blend-mode:screen}
+.aro{position:absolute;left:50%;top:44%;width:min(82%,330px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:1px solid #5fd0ff44;border-top-color:#bdeeff;border-bottom-color:#5fd0ff99;animation:gira 22s linear infinite}
+.aro.b{width:min(70%,282px);border:2px dashed #5fd0ff33;animation-duration:34s;animation-direction:reverse}@keyframes gira{to{rotate:360deg}}
+.ar .aro,.ar #app::before{display:none}@media(prefers-reduced-motion:reduce){.aro{animation:none}}
+#holo{-webkit-box-reflect:below -14px linear-gradient(#0000 88%,#0006)}
+header{top:calc(env(safe-area-inset-top) + 58px)}#bor{text-wrap:balance;line-height:1.3}#ini span{padding:0 20px;text-wrap:balance}#ini i{background:#0a2f55}
+#nota{text-align:center;font-size:calc(13px/var(--z));color:#b9dcf0}
+/* Pantalla vertical grande (tótem o televisor girado): todo crece para verse casi de tamaño real */
+@media(min-width:600px) and (orientation:portrait){#app{max-width:none;zoom:calc(100vw/430px)}}
+</style></head><body>
+<main id="app">
+ <video id="cam" playsinline muted></video>
+ <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="oro"><stop stop-color="#3f9bcf"/><stop offset=".35" stop-color="#e3f5ff"/><stop offset=".6" stop-color="#5bb0dd"/><stop offset="1" stop-color="#bfe5f8"/></linearGradient><linearGradient id="haz" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#fff" stop-opacity=".75"/><stop offset=".5" stop-color="#bfe5f8" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs></svg><svg class="oro" style="top:0;height:9.5%" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M-1 18 C8 6 20 3 43 -1" stroke="#fff" stroke-opacity=".75" stroke-width="5"/><path d="M-1 18 C8 6 20 3 43 -1" stroke="url(#oro)" stroke-width="2"/><path d="M-1 21 C9 9 22 5 50 -1" stroke="#fff" stroke-opacity=".8" stroke-width="1.5"/></svg><svg class="oro" style="bottom:0;height:11%" viewBox="0 0 100 22" preserveAspectRatio="none" aria-hidden="true"><path d="M-1 15 C22 5 40 22 62 19 C80 17 92 10 101 0" stroke="#fff" stroke-opacity=".75" stroke-width="5"/><path d="M-1 15 C22 5 40 22 62 19 C80 17 92 10 101 0" stroke="url(#oro)" stroke-width="2"/><path d="M46 23 C70 21 88 16 101 4" stroke="#fff" stroke-opacity=".8" stroke-width="1.5"/></svg>
+ <div id="bor">Demostración de Corella Media.<br>No es la página oficial de Isaac Farchi.</div>
+ <header><h1 id="nom"></h1><p id="car"></p></header>
+ <div id="stage"><div class="aro"></div><div class="aro b"></div><div class="beam"><svg viewBox="0 0 100 200" preserveAspectRatio="none"><path fill="url(#haz)" d="M0 0H100L70 200H30Z"/><path stroke="url(#haz)" stroke-width="3" fill="none" vector-effect="non-scaling-stroke" d="M0 0L30.1 200M100 0L69.9 200"/></svg></div><div class="base"></div><canvas id="holo" width="720" height="1280" role="img" aria-label="Holograma."></canvas></div>
+ <nav id="redes" aria-label="Redes sociales"></nav>
+ <footer>
+  <p id="txt" aria-live="polite"></p><div id="ver"></div><div id="preg"></div>
+  <div id="arc"><label for="tam">Tamaño</label><input id="tam" type="range" min=".4" max="1.8" step=".01" value="1"><button class="sec" id="fijar" aria-pressed="false">Fijar aquí</button></div>
+  <p id="nota">Con videos públicos de su canal de YouTube, 2026. Acabado de holograma agregado por Corella Media.</p><button id="guardar" hidden></button><button id="ar" hidden></button>
+ </footer>
+ <button id="ini"><i><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></i><b>Toca para encender</b><span>Demostración de Corella Media. Sube el volumen.</span></button>
+ <div id="aviso" role="status" hidden></div>
+</main>
+<script src="config.js?v=1"></script>
+<script>
+const C=window.TARJETA,$=i=>document.getElementById(i),app=$('app');
+document.documentElement.style.setProperty('--h',C.color);
+const full=[C.nombre,C.apellido].filter(Boolean).join(' ');
+$('nom').textContent=full;$('car').textContent=[C.cargo,C.empresa].filter(Boolean).join(' · ');document.title=[full,C.empresa].filter(Boolean).join(' · ');
+let tA;function aviso(t){$('aviso').textContent=t;$('aviso').hidden=false;clearTimeout(tA);tA=setTimeout(()=>$('aviso').hidden=true,3800)}
+// Redes
+const IC={instagram:'<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.3"/>',
+whatsapp:'<path d="M4 20l1.2-4A8.3 8.3 0 1 1 8.300 19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 7.500c-1.500 1-.5 4 1.500 6s5 3 6 1.500l-2-1.700-1.300.8c-1-.4-2.100-1.500-2.500-2.500l.8-1.300z"/>',
+tiktok:'<path d="M13 3h3c.2 2.400 1.700 4 4 4.200v3c-1.500 0-2.900-.4-4-1.200V15a6 6 0 1 1-6-6v3.200A2.900 2.900 0 1 0 13 15z"/>',
+facebook:'<path d="M13.500 21v-8h2.700l.4-3.200h-3.100V7.800c0-.9.3-1.500 1.600-1.500h1.700V3.400c-.3 0-1.300-.1-2.500-.1-2.400 0-4.100 1.500-4.100 4.200v2.300H7.500V13h2.700v8z"/>',
+youtube:'<path fill-rule="evenodd" d="M5 5h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zm5 3.500v7l6-3.500z"/>'};
+for(const[k,u]of Object.entries(C.redes)){if(!u)continue;const a=document.createElement('a');a.innerHTML=`<svg viewBox="0 0 24 24" fill="currentColor">${IC[k]||''}</svg>`;a.setAttribute('aria-label',k);
+ a.href=u||'#';if(u){a.target='_blank';a.rel='noopener'}else{a.className='off';a.onclick=e=>{e.preventDefault();aviso('Falta el enlace de '+k+' en config.js')}}$('redes').append(a)}
+// Contacto
+const esc=s=>String(s).replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/([,;])/g,'\\$1');
+function vcard(){const L=['BEGIN:VCARD','VERSION:3.0',`N:${esc(C.apellido)};${esc(C.nombre)};;;`,`FN:${esc(full)}`,`ORG:${esc(C.empresa)}`,...(C.cargo?[`TITLE:${esc(C.cargo)}`]:[])];
+ if(C.telefono)L.push('TEL;TYPE=CELL:'+C.telefono);if(C.email)L.push('EMAIL:'+C.email);if(C.web)L.push('URL:'+C.web);
+ for(const u of Object.values(C.redes))if(u)L.push('URL:'+u);return L.concat('END:VCARD','').join('\r\n')}
+$('guardar').onclick=()=>0;
+// Voz
+const au=new Audio();let ac,an,buf,hablaHasta=0;
+function audioCtx(){if(ac){ac.resume();return}try{ac=new(window.AudioContext||webkitAudioContext)();an=ac.createAnalyser();an.fftSize=256;buf=new Uint8Array(an.fftSize);ac.createMediaElementSource(au).connect(an);an.connect(ac.destination);ac.resume()}catch(e){}}
+// Solo hay dos videos abiertos, porque muchos celulares no aguantan más:
+// «vid» = pose (10 s) y después el labial, en un mismo archivo que se repite; «hab» = la frase que esté diciendo, muda y al ritmo del audio
+let hv=null,hvA=null,salto=0,fallas=[];
+const nuevoV=o=>{const v=document.createElement('video');Object.assign(v,{muted:true,playsInline:true,preload:'auto'},o);v.setAttribute('muted','');v.setAttribute('playsinline','');return v};
+const hab=nuevoV({}),vid=C.video?nuevoV({loop:true}):null;let listo=false;
+hab.onerror=()=>{fallas.push('habla '+(hab.error&&hab.error.code));hv=null};
+if(vid){vid.oncanplay=()=>listo=true;vid.onerror=()=>{fallas.push('pose '+(vid.error&&vid.error.code));if(fallas.length<6)setTimeout(()=>{vid.load();t0!==null&&vid.play().catch(()=>{})},1500)}}
+// Se bajan enteros a memoria, uno tras otro: así saltan al punto de la voz sin trabarse
+const baja=async u=>{try{const q=await fetch(u);if(!q.ok)throw 0;return URL.createObjectURL(await q.blob())}catch{return u}};
+(async()=>{C.saludo.b=C.saludo.video&&await baja(C.saludo.video);if(vid){vid.src=await baja(C.video);if(t0!==null)vid.play().catch(()=>{})}for(const o of C.preguntas)if(o.video)o.b=await baja(o.video)})();
+// Si tocan la pantalla, los 10 segundos empiezan otra vez
+const toca=e=>{if(e.target.id!=='q'&&vid&&vid.currentTime>.3)vid.currentTime=0};addEventListener('pointerdown',toca,true);addEventListener('keydown',toca,true);
+setInterval(()=>{if(vid&&t0!==null&&vid.src&&vid.paused&&!document.hidden)vid.play().catch(e=>fallas.push(e.name))},1000);
+function decir(o){$('txt').textContent=o.texto;$('txt').classList.toggle('lar',o.texto.length>130);$('txt').scrollTop=0;ajustar();au.pause();hab.pause();hv=o.audio&&o.video?hab:null;if(hv){salto=0;hab.src=o.b||o.video;hab.play().catch(()=>{})}if(o.audio){hablaHasta=0;au.src=o.audio;au.play().catch(e=>e.name!=='AbortError'&&aviso('No se pudo reproducir el audio'))}else hablaHasta=performance.now()+o.texto.length*55}
+C.preguntas.forEach(q=>{const b=document.createElement('button');b.textContent=q.p;b.setAttribute('aria-pressed','false');b.onclick=()=>{[...$('preg').children].forEach(x=>x.setAttribute('aria-pressed',x===b));audioCtx();decir(q)};$('preg').append(b)});
+// Pregunta libre: el texto llega primero y la voz después. Sin dirección en config.js no aparece
+let vez=0,antes='';function limpia(){vez++;$('ver').textContent='';$('txt').classList.remove('lar')}
+function enlace(t,u){const a=document.createElement('a');a.textContent=t;a.href=u;$('ver').append(a);return a}
+const wsp=p=>{const a=enlace('Preguntarle a Alejandra por WhatsApp',C.redes.whatsapp+'?text='+encodeURIComponent('Hola Alejandra, tengo una pregunta: '+p));a.target='_blank';a.rel='noopener'};
+if(C.asistente){const b=document.createElement('button');b.textContent='Hazme otra pregunta';b.onclick=()=>{limpia();au.pause();hv=null;$('txt').textContent='¿Qué te gustaría saber?';hablaHasta=0;$('preg').hidden=true;$('ask').hidden=false;ajustar();$('q').focus()};$('preg').append(b);
+ $('volver').onclick=()=>{limpia();au.pause();antes='';$('txt').textContent=C.saludo.texto;$('ask').hidden=true;$('preg').hidden=false;ajustar()};
+ const pide=(r,d,s)=>fetch(C.asistente+r,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d),signal:AbortSignal.timeout(s)});
+ const AV={persona:'Por hoy ya no puedo contestarte más preguntas aquí.',dia:'Hoy ya contesté muchas preguntas y necesito descansar.',largo:'Escribe una pregunta un poco más larga, por favor.'};
+ $('ask').onsubmit=async e=>{e.preventDefault();const p=$('q').value.trim(),en=$('ask').querySelector('[type=submit]');if(!p||en.disabled)return;audioCtx();limpia();const yo=vez;au.pause();hv=null;hablaHasta=0;
+  $('txt').textContent='Déjame buscarlo…';en.disabled=true;$('q').blur();let d,err='';
+  try{const x=await pide('/preguntar',{pregunta:p,anterior:antes},40000);d=await x.json();if(!x.ok)err=AV[d.error]||'x'}catch(z){err='x'}
+  en.disabled=false;if(yo!==vez)return;
+  if(err){$('txt').textContent=err==='x'?'No pude contestar en este momento.':err;if(err!==AV.largo)wsp(p);ajustar();return}
+  antes=p;$('q').value='';$('txt').textContent=d.texto;$('txt').classList.add('lar');$('txt').scrollTop=0;
+  for(const a of d.articulos){const l=enlace('Leer: '+a.titulo,C.blog+'#'+a.id);l.onclick=z=>{if(top!==self)try{top.location.hash=a.id;z.preventDefault()}catch(k){}}}if(!d.encontrado)wsp(p);ajustar();
+  try{const x=await pide('/voz',{texto:d.texto,vence:d.vence,firma:d.firma},40000);if(!x.ok)return;const u=URL.createObjectURL(await x.blob());if(yo!==vez)return URL.revokeObjectURL(u);au.src=u;await au.play()}catch(z){}}}
+// Fuente: video sobre negro, o silueta de muestra
+const sil=document.createElement('canvas');sil.width=720;sil.height=1280;const g=sil.getContext('2d');
+const carga=u=>{const i=new Image();i.onerror=()=>aviso('No encuentro '+u);i.src=u;return i},V=C.vistas.map(carga),R=C.retrato?carga(C.retrato):null;
+// Giro completo con 4 fotos: los ángulos que faltan son el espejo de 3/4 y perfil
+const PASOS=[[0,1],[1,1],[2,1],[3,1],[2,-1],[1,-1]];let ang=0,meta=0,prox=0,cara=0,gl1=0,tocando=false;
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function foto(i,esp,al,t,z=1){if(!i.complete||!i.naturalWidth||al<=0)return;g.save();g.globalAlpha=al;g.drawImage(i,0,0,720,1280);g.restore()}
+function silueta(t,dt){g.clearRect(0,0,720,1280);g.globalCompositeOperation='lighter';
+ if(listo)meta=ang=0;const hablando=R&&(!au.paused||performance.now()<hablaHasta);if(hablando&&cara<.02||!hablando&&cara>.98)gl1=1;
+ cara+=((hablando?1:0)-cara)*Math.min(1,dt*9);if(hablando){meta=Math.round(ang/6)*6;prox=t+3}
+ else if(V.length>3&&!listo&&!tocando&&!quieto&&t0!==null&&t>prox&&t>t0/1000+3){meta=Math.round(meta)+1;prox=t+(meta%6===0?3.500:.6);gl1=.6}
+ ang+=(meta-ang)*Math.min(1,dt*9);gl1=Math.max(0,gl1-dt*3);
+ const n=Math.floor(ang),f=ang-n,m=f*f*(3-2*f),c=listo?0:1-Math.min(1,cara*1.2);
+ if(V.length<4)foto(V[0],1,c||1,t);else for(const[k,w]of[[n,1-m],[n+1,m]]){const[i,e]=PASOS[((k%6)+6)%6];foto(V[i],e,w*c,t)}
+ if(R)foto(R,1,listo?Math.min(1,cara*2):cara,t,1+en*.012)}
+let src=sil;
+// Render del holograma
+const gl=$('holo').getContext('webgl',{premultipliedAlpha:true,alpha:true});let U={},t0=null;
+if(gl){const sh=(k,s)=>{const o=gl.createShader(k);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o},P=gl.createProgram();
+ gl.attachShader(P,sh(gl.VERTEX_SHADER,'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0,1);}'));
+ gl.attachShader(P,sh(gl.FRAGMENT_SHADER,`precision highp float;varying vec2 v;uniform sampler2D s;uniform float t,r,e,x,y,k;uniform vec3 c;
+ // k=1: video apilado (arriba la imagen, abajo su silueta). k=0: foto con transparencia.
+ vec4 T(vec2 p){p=clamp(p,0.,1.);if(k<.5)return texture2D(s,p);vec2 a=vec2(p.x,clamp(p.y,.002,.998)*.5);return vec4(texture2D(s,a).rgb,smoothstep(.08,.92,texture2D(s,a+vec2(0.,.5)).r));}
+ float h(vec2 p){return fract(sin(dot(p,vec2(12.99,78.23)))*43758.5);}
+ void main(){vec2 p=v;
+// la foto queda quieta: no se le inventan movimientos
+ p.x+=x*.05*(h(vec2(floor(p.y*38.),floor(t*24.)))-.5);
+ vec4 q=T(p);float A=q.a,g1=0.,g2=0.;
+ for(int i=0;i<12;i++){float a=float(i)*.5236;vec2 d=vec2(cos(a),sin(a)*.9);g1+=T(p+d*.007).a;g2+=T(p+d*.028).a;}g1/=12.;g2/=12.;
+ float l=dot(q.rgb,vec3(.3,.59,.11));vec3 mono=mix(c*.55,vec3(1.),smoothstep(.15,.85,l))*pow(l,1.05)*1.22;
+ vec3 col=mix(mono+c*.10,q.rgb*1.15+c*.05,.58); // luz proyectada: todas las tomas quedan con el mismo tono
+ float ba=fract(t*.22)*1.5-.25;col+=c*.34*smoothstep(.07,0.,abs((1.-v.y)-ba)); // barrido que lo recorre de pies a cabeza
+ float M=mix(1.,smoothstep(.56,.38,v.y)*smoothstep(.92,.80,v.x),y);
+ float rim=M*smoothstep(.02,.6,A*(1.-g1)*1.4),sc=.9+.1*sin(v.y*1150.+t*7.);
+ float fl=.98+.02*sin(t*17.)*sin(t*4.3)+e*.12;
+ float pie=smoothstep(.62,1.,v.y);col+=c*pie*.07*A*(1.-y);           // luz de la base
+ col=mix(col*sc,mix(c,vec3(1.),.35),min(1.,rim*.75))*A*fl;
+ float halo=M*(g1*.24+g2*.26)*(1.-A);halo*=1.7;col+=c*halo;
+ float y0=1.-r*1.12+.10*(h(floor(v*vec2(60.,106.)))-.5)*step(r,.999),vis=smoothstep(y0-.02,y0+.02,v.y),fr=smoothstep(.03,0.,abs(v.y-y0))*step(r,.99);
+ float gr=h(floor(v*vec2(360.,640.))+floor(t*20.));col*=vis*(1.+(gr-.5)*.06);col+=c*fr*g2*2.2;
+ float al=clamp(A*.985*vis+min(1.,halo)*vis+fr*g2,0.,1.);gl_FragColor=vec4(min(col,vec3(1.)),al);}`));
+ gl.linkProgram(P);gl.useProgram(P);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.bindAttribLocation(P,0,'p');const l=gl.getAttribLocation(P,'p');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
+ gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());for(const k of[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE);for(const k of[gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,k,gl.LINEAR);
+ for(const k of'trecxyk')U[k]=gl.getUniformLocation(P,k);const h=parseInt(C.color.slice(1),16);gl.uniform3f(U.c,(h>>16)/255,(h>>8&255)/255,(h&255)/255)}else aviso('Este navegador no soporta el holograma');
+let en=0,msA=0,tex=false,tR=null,conVid=false;function cuadro(ms){const dt=Math.min(.1,(ms-msA)/1000);msA=ms;requestAnimationFrame(cuadro);if(!gl)return;const t=ms/1000;let q=0;
+ if(an&&!au.paused){an.getByteTimeDomainData(buf);let m=0;for(const x of buf)m=Math.max(m,Math.abs(x-128));q=Math.min(1,m/70)}else if(ms<hablaHasta)q=.35+.3*Math.sin(t*13)*Math.sin(t*5);
+ en+=(q-en)*.25;silueta(t,dt);const h=hv&&!au.paused&&(hv.readyState>1||hvA===hv)?hv:null;
+ // Atraso chico: el video acelera o frena apenas. Solo salta si está muy lejos, y como mucho una vez por segundo
+ if(h&&!h.ended&&!h.seeking&&au.currentTime<h.duration){const d=au.currentTime-h.currentTime;if(Math.abs(d)>.35&&ms-salto>1000){salto=ms;h.currentTime=au.currentTime}
+  const v=Math.abs(d)>.05?1+Math.max(-.2,Math.min(.2,d)):1;if(Math.abs(h.playbackRate-v)>.02)h.playbackRate=v}
+ const act=h;if(act!==hvA){if(vid&&!act)vid.currentTime=0;hvA=act;if(tR!==null)tR=ms} // cada respuesta se materializa desde la base
+ // Hasta que haya video se ve la foto de la misma pose; si un cuadro aún no está listo, queda el último
+ src=act||(vid&&(conVid||vid.readyState>1)?vid:sil);const ok=src===sil&&V[0].naturalWidth||src!==sil&&src.readyState>1&&!src.seeking;
+ if(ok){try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src)}catch(e){return}tex=true;if(src!==sil)conVid=true;gl.uniform1f(U.k,src===sil?0:1);if(t0!==null&&tR===null)tR=ms}
+ if(!tex)return;gl.uniform1f(U.x,quieto||tR===null?0:Math.max(0,.7-(ms-tR)/900));gl.uniform1f(U.y,src===sil?cara:0);
+ gl.uniform1f(U.t,t%600);gl.uniform1f(U.e,en);gl.uniform1f(U.r,tR===null?0:Math.min(1,(ms-tR)/900));gl.drawArrays(gl.TRIANGLES,0,3)}
+requestAnimationFrame(cuadro);
+// Agregar ?prueba al enlace muestra el estado de los videos, para revisar un celular con una captura
+if(location.search.includes('prueba')){const d=document.createElement('div');d.style.cssText='position:absolute;z-index:20;left:6px;bottom:4px;font:11px/1.35 monospace;background:#fffd;color:#000;padding:4px 6px;white-space:pre;pointer-events:none';app.append(d);
+ const e=(n,v)=>v?`${n} ${v.currentTime.toFixed(1)}/${(v.duration||0).toFixed(1)} r${v.readyState}${v.paused?' pausa':''}${v.src.startsWith('blob')?'':' red'}`:n+' -';
+ setInterval(()=>{d.textContent=[e('pose',vid),e('habla',hab),'se ve: '+(src===sil?'foto':src===vid?'pose':'habla'),fallas.slice(-3).join(' | ')].join('\n')},250)}
+for(let i=0;i<26;i++){const c=document.createElement('i'),a=Math.random()*2-1,w=1+Math.random()*2.5;c.className='chispa';c.style.cssText=`left:${50+a*34}%;width:${w}px;height:${w}px;animation-delay:${-Math.random()*4}s;animation-duration:${3+Math.random()*3}s`;$('stage').insertBefore(c,$('holo'))}
+// Celulares con la letra agrandada: se mide cuánto agranda y se compensa (deja hasta 10 % más grande); el nombre se achica si no entra
+function ajustar(){const R=document.documentElement.style,p=document.createElement('div');p.style.cssText='position:absolute;visibility:hidden;font:100px/1em sans-serif';p.textContent='A';document.body.append(p);
+ const z=p.offsetHeight/100;p.remove();R.setProperty('--z',Math.max(1,z/1.1));const h=$('nom'),w=document.querySelector('header');
+ for(let n=1;n>=.45;n-=.05){R.setProperty('--n',n);if(h.scrollWidth<=h.clientWidth+1&&w.offsetTop+w.offsetHeight<=app.clientHeight*.2)break}
+ $('stage').style.top=Math.round(Math.max(app.clientHeight*.12,w.offsetTop+w.offsetHeight-app.clientHeight*.012))+'px';$('stage').style.bottom=document.querySelector('footer').offsetHeight+4+'px'}
+ajustar();addEventListener('resize',ajustar);document.fonts&&document.fonts.ready.then(ajustar);
+$('ini').onclick=()=>{$('ini').hidden=true;t0=performance.now();audioCtx();vid&&vid.play().catch(()=>{});decir(C.saludo)};
+// En mi espacio: cámara de fondo, arrastrar, pellizcar, fijar con giroscopio
+let st=null,x=0,y=0,z=1,ox=0,oy=0,fijo=null,ult=null;const S=$('stage');
+const pinta=()=>S.style.transform=`translate(${x+ox}px,${y+oy}px) scale(${z})`;
+const giro=e=>{if(e.alpha===null)return;ult=e;if(!fijo)return;let d=((e.alpha-fijo.a+540)%360)-180;const k=app.clientWidth/50;ox=d*k;oy=(e.beta-fijo.b)*k;pinta()};
+function soltar(){fijo=null;x+=ox;y+=oy;ox=oy=0;$('fijar').textContent='Fijar aquí';$('fijar').setAttribute('aria-pressed','false')}
+function salir(){st&&st.getTracks().forEach(t=>t.stop());st=null;$('cam').srcObject=null;app.classList.remove('ar');$('ar').textContent='Ver en mi espacio';removeEventListener('deviceorientation',giro);soltar();x=y=0;z=1;$('tam').value=1;pinta()}
+$('ar').onclick=async()=>{if(st)return salir();
+ const D=window.DeviceOrientationEvent;let per=D&&D.requestPermission?D.requestPermission().catch(()=>0):0;
+ try{if(!navigator.mediaDevices)throw{name:'https'};st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});$('cam').srcObject=st;await $('cam').play();await per;
+ app.classList.add('ar');$('ar').textContent='Salir';addEventListener('deviceorientation',giro);aviso('Arrástralo hasta una mesa o el piso')}
+ catch(e){st&&salir();aviso(e.name==='https'?'La cámara necesita un enlace https':e.name==='NotAllowedError'?'Permite la cámara para verlo en tu espacio':'No encontré una cámara disponible')}};
+// Con blog en config.js, el botón abre el blog en vez de la cámara
+if(window.TARJETA.blog){$('ar').textContent='Leer mi blog';$('ar').onclick=()=>{if(top!==self){try{top.location.hash='blog';return}catch(e){}}location.href=window.TARJETA.blog}}
+$('fijar').onclick=()=>{if(fijo)return soltar();if(!ult)return aviso('Este dispositivo no tiene giroscopio disponible');fijo={a:ult.alpha,b:ult.beta};$('fijar').textContent='Soltar';$('fijar').setAttribute('aria-pressed','true')};
+$('tam').oninput=e=>{z=+e.target.value;pinta()};
+const pt=new Map();let d0,z0;S.onpointerdown=e=>{tocando=true;S.setPointerCapture(e.pointerId);pt.set(e.pointerId,[e.clientX,e.clientY]);d0=0};
+S.onpointermove=e=>{const a=pt.get(e.pointerId);if(!a)return;const n=[e.clientX,e.clientY];if(!st){if(listo)return;meta=ang=ang-(n[0]-a[0])/70;pt.set(e.pointerId,n);return}
+ if(pt.size===1&&!fijo){x+=n[0]-a[0];y+=n[1]-a[1]}pt.set(e.pointerId,n);
+ if(pt.size===2){const[p,q]=[...pt.values()],d=Math.hypot(p[0]-q[0],p[1]-q[1]);if(!d0){d0=d;z0=z}z=Math.max(.4,Math.min(1.8,z0*d/d0));$('tam').value=z}pinta()};
+S.onpointerup=S.onpointercancel=e=>{pt.delete(e.pointerId);d0=0;if(!pt.size){tocando=false;meta=Math.round(ang);prox=performance.now()/1000+2.500}};
+</script></body></html>
