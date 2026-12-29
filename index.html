@@ -114,6 +114,8 @@ html,body{background:#030b18;color:#dff4ff}
 #holo{-webkit-box-reflect:below -14px linear-gradient(#0000 88%,#0006)}
 header{top:calc(env(safe-area-inset-top) + 58px)}#bor{text-wrap:balance;line-height:1.3}#ini span{padding:0 20px;text-wrap:balance}#ini i{background:#0a2f55}
 #nota{text-align:center;font-size:calc(13px/var(--z));color:#b9dcf0}
+/* ?portada: solo la figura, para la portada de temas.html */
+.portada,.portada body{background:none}.portada #app{max-width:none;zoom:1;background:none}.portada #app::before,.portada #bor,.portada header,.portada footer,.portada #ini,.portada #aviso{display:none!important}.portada #stage{top:4px!important;bottom:26px!important}
 /* En la oficina: la cámara de fondo y los temas a la mano */
 #ar{min-height:52px;border:0;border-radius:26px;background:#fff;color:#04203a;font-weight:700;box-shadow:0 0 24px -6px #5fd0ff}
 #app.ar::before,.ar #nota{display:none}.ar #preg{display:flex}.ar #cam{filter:brightness(.72) saturate(.85)}.ar .beam{opacity:.55}
@@ -140,6 +142,7 @@ header{top:calc(env(safe-area-inset-top) + 58px)}#bor{text-wrap:balance;line-hei
 </main>
 <script src="config.js?v=1"></script>
 <script>
+const PORTADA=location.search.includes("portada");if(PORTADA)document.documentElement.classList.add("portada");
 const C=window.TARJETA,$=i=>document.getElementById(i),app=$('app');
 document.documentElement.style.setProperty('--h',C.color);
 const full=[C.nombre,C.apellido].filter(Boolean).join(' ');
@@ -171,9 +174,11 @@ hab.onerror=()=>{fallas.push('habla '+(hab.error&&hab.error.code));hv=null};
 if(vid){vid.oncanplay=()=>listo=true;vid.onerror=()=>{fallas.push('pose '+(vid.error&&vid.error.code));if(fallas.length<6)setTimeout(()=>{vid.load();t0!==null&&vid.play().catch(()=>{})},1500)}}
 // Se bajan enteros a memoria, uno tras otro: así saltan al punto de la voz sin trabarse
 const baja=async u=>{try{const q=await fetch(u);if(!q.ok)throw 0;return URL.createObjectURL(await q.blob())}catch{return u}};
-(async()=>{C.saludo.b=C.saludo.video&&await baja(C.saludo.video);if(vid){vid.src=await baja(C.video);if(t0!==null)vid.play().catch(()=>{})}for(const o of C.preguntas)if(o.video)o.b=await baja(o.video)})();
+(async()=>{C.saludo.b=!PORTADA&&C.saludo.video&&await baja(C.saludo.video);if(vid){vid.src=await baja(C.video);if(t0!==null)vid.play().catch(()=>{})}if(!PORTADA)for(const o of C.preguntas)if(o.video)o.b=await baja(o.video)})();
 // Si tocan la pantalla, los 10 segundos empiezan otra vez
 const toca=e=>{if(e.target.id!=='q'&&vid&&vid.currentTime>.3)vid.currentTime=0};addEventListener('pointerdown',toca,true);addEventListener('keydown',toca,true);
+// Algunos navegadores se quedan en el último cuadro en vez de repetir: se regresa al inicio a mano
+if(vid){vid.loop=false;const otra=()=>{vid.currentTime=0;vid.play().catch(()=>{})};vid.onended=otra;let ta=-1;setInterval(()=>{if(t0===null||document.hidden||vid.seeking||vid.readyState<2)return;if(!vid.paused&&vid.currentTime===ta)otra();ta=vid.currentTime},400)}
 setInterval(()=>{if(vid&&t0!==null&&vid.src&&vid.paused&&!document.hidden)vid.play().catch(e=>fallas.push(e.name))},1000);
 function decir(o){$('txt').textContent=o.texto;$('txt').classList.toggle('lar',o.texto.length>130);$('txt').scrollTop=0;ajustar();au.pause();hab.pause();hv=o.audio&&o.video?hab:null;if(hv){salto=0;hab.src=o.b||o.video;hab.play().catch(()=>{})}if(o.audio){hablaHasta=0;au.src=o.audio;au.play().catch(e=>e.name!=='AbortError'&&aviso('No se pudo reproducir el audio'))}else hablaHasta=performance.now()+o.texto.length*55}
 C.preguntas.forEach(q=>{const b=document.createElement('button');b.textContent=q.p;b.setAttribute('aria-pressed','false');b.onclick=()=>{[...$('preg').children].forEach(x=>x.setAttribute('aria-pressed',x===b));audioCtx();decir(q)};$('preg').append(b)});
@@ -262,6 +267,7 @@ function ajustar(){const R=document.documentElement.style,p=document.createEleme
  $('stage').style.top=Math.round(Math.max(app.clientHeight*.12,w.offsetTop+w.offsetHeight-app.clientHeight*.012))+'px';$('stage').style.bottom=document.querySelector('footer').offsetHeight+4+'px'}
 ajustar();addEventListener('resize',ajustar);document.fonts&&document.fonts.ready.then(ajustar);
 $('ini').onclick=()=>{$('ini').hidden=true;t0=performance.now();audioCtx();vid&&vid.play().catch(()=>{});decir(C.saludo)};
+if(PORTADA){t0=performance.now();vid&&vid.play().catch(()=>{})}
 // En mi espacio: cámara de fondo, arrastrar, pellizcar, fijar con giroscopio
 let st=null,x=0,y=0,z=1,ox=0,oy=0,fijo=null,ult=null;const S=$('stage');
 const pinta=()=>S.style.transform=`translate(${x+ox}px,${y+oy}px) scale(${z})`;

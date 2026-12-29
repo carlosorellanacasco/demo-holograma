@@ -13,7 +13,7 @@ h1,h2,h3,.marca{font-weight:800;color:var(--v);line-height:1.14;text-wrap:balanc
 .hero{position:relative;overflow:hidden;color:#eaf7ff;background:radial-gradient(60% 60% at 70% 70%,#1779b8,#1779b800),linear-gradient(150deg,#04162b,#0a3a63 70%,#0d5287)}
 .hero .w{position:relative;display:grid;grid-template-columns:1.25fr 1fr;align-items:end;min-height:480px;gap:24px}.hero .x{align-self:center;padding:52px 0}
 .hero h1{font-size:clamp(40px,6.4vw,68px);color:#fff}.hero p{font-size:19px;margin:18px 0 26px;max-width:34ch}
-.hero .f{height:440px;overflow:hidden;text-align:center}.hero img{height:860px;margin-top:-30px;filter:drop-shadow(0 0 14px #5fd0ff)}
+.hero .f{display:block;height:640px}.hero iframe{width:100%;height:100%;border:0;pointer-events:none;color-scheme:normal;-webkit-mask:linear-gradient(#000 88%,#0000);mask:linear-gradient(#000 88%,#0000)}
 .b{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:26px;font:700 16px Montserrat,sans-serif;text-decoration:none;background:#fff;color:#04203a}.b.o{background:none;color:#fff;box-shadow:inset 0 0 0 2px #8fdcff}.b.z{background:var(--v);color:#fff}
 .fila{display:flex;flex-wrap:wrap;gap:12px}section{padding:60px 0}h2{font-size:clamp(28px,4vw,40px);margin-bottom:22px}
 #buscar{width:100%;max-width:440px;height:50px;border:1.5px solid var(--s);border-radius:12px;padding:0 16px;font:inherit;color:inherit;background:#fff}#buscar::placeholder{color:var(--s)}
@@ -26,14 +26,14 @@ article{max-width:700px;margin:auto;padding:34px 22px 70px}article h1{font-size:
 blockquote{border-left:4px solid #5fd0ff;padding:4px 0 4px 18px;margin:26px 0;font-size:21px;font-weight:700;line-height:1.4;color:var(--v)}
 .av{background:#e1f1fa;border-radius:14px;padding:18px 20px;font-size:16px;margin:32px 0}.av a{display:block;padding:9px 0;font-weight:700}
 footer{border-top:3px solid;border-image:var(--og) 1;background:#04162b;color:#dff1fb;padding:34px 0;font-size:15px}
-@media(max-width:760px){.hero .w{grid-template-columns:1fr;gap:0}.hero .x{padding:38px 0 12px}.hero .f{height:350px}.hero img{height:690px;margin-top:-24px}.g ul{columns:1}.yo .w{grid-template-columns:1fr;gap:20px}section{padding:44px 0}.marca{font-size:19px}}
+@media(max-width:760px){.hero .w{grid-template-columns:1fr;gap:0}.hero .w{padding-top:18px;padding-bottom:26px}.hero .x{display:contents}.hero h1{font-size:clamp(27px,8vw,38px);text-align:center;order:1}.hero .f{order:2;margin:0 -22px;height:clamp(330px,calc(100svh - 310px),620px)}.hero p{display:none}.hero .fila{order:4;justify-content:center}.g ul{columns:1}.yo .w{grid-template-columns:1fr;gap:20px}section{padding:44px 0}.marca{font-size:19px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
 <div class="top"><div class="demo">Demostración de Corella Media.<br>No es la página oficial de Isaac Farchi.</div>
 <header class="nav"><div class="w"><a class="marca" href="#">Isaac Farchi</a><nav aria-label="Principal"><a href="#temas">Temas</a><a href="#quien-es">Quién es</a></nav></div></header></div>
 <main id="m"></main>
 <footer><div class="w"><p>Demostración de Corella Media, diciembre de 2026. Resumen de declaraciones públicas, con enlace a cada fuente. Don Isaac Farchi no ha revisado ni aprobado estos textos.</p></div></footer>
-<template id="ini"><div class="hero"><div class="w"><div class="x"><h1>Menos políticos, más ciudadanos</h1><p>Lo que Isaac Farchi ha dicho en público, tema por tema y con su fuente.</p><div class="fila"><a class="b" href="#temas">Ver los temas</a><a class="b o" href="./">Verlo en holograma</a></div></div><div class="f"><img src="medios/pose.webp" alt="Isaac Farchi de pie, con saco oscuro"></div></div></div>
+<template id="ini"><div class="hero"><div class="w"><div class="x"><h1>Menos políticos, más ciudadanos</h1><p>Lo que Isaac Farchi ha dicho en público, tema por tema y con su fuente.</p><div class="fila"><a class="b" href="./">Encender el holograma</a><a class="b o" href="#temas">Ver los temas</a></div></div><a class="f" href="./" aria-label="Ver a Isaac Farchi en holograma"><iframe src="./?portada" title="Holograma de Isaac Farchi de cuerpo completo" tabindex="-1" scrolling="no"></iframe></a></div></div>
 <section id="temas" class="w" style="padding-left:22px;padding-right:22px"><h2>¿Qué quiere saber hoy?</h2><label for="buscar">Busque un tema</label><input id="buscar" type="search" placeholder="Por ejemplo: hospitales"><div class="tm" id="tm"></div><div class="g" id="g" aria-live="polite"></div></section>
 <section id="quien-es" class="yo"><div class="w"><div><h2>Quién es</h2><p>Empresario guatemalteco y padre de cuatro hijos. Tiene las nacionalidades guatemalteca e israelí, y cuenta que vivió más de 22 años en Israel.</p><p>Fue candidato presidencial y fundador del partido Azul. Hoy participa en el partido Cambio.</p></div><div><div class="fila"><a class="b z" href="./">Verlo en holograma</a></div><p style="margin-top:18px">Aquí irán su contacto y sus redes oficiales, cuando él los autorice.</p></div></div></section></template>
 <script>
